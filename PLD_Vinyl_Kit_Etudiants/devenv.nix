@@ -19,10 +19,10 @@
   # `devenv up`: on each save of the .py, refresh and execute the paired .ipynb
   scripts.nb-refresh.exec = ''
     set -e
-    jupytext --to ipynb --update notebooks/01_data_cleaning.py \
-      --output notebooks/01_data_cleaning.ipynb
+    jupytext --to ipynb --update notebooks/vinyl_etl.py \
+      --output notebooks/vinyl_etl.ipynb
     jupyter nbconvert --to notebook --execute --allow-errors \
-      --inplace notebooks/01_data_cleaning.ipynb
+      --inplace notebooks/vinyl_etl.ipynb
   '';
 
   processes.notebook-watch.exec = ''
@@ -31,13 +31,13 @@
 
   # `devenv up`: start JupyterLab on the notebook (opens the browser)
   processes.jupyter-lab.exec = ''
-    jupyter-lab notebooks/01_data_cleaning.ipynb
+    jupyter-lab notebooks/vinyl_etl.ipynb
   '';
 
   # Register the .venv kernel so Jupyter / VS Code can select it
   enterShell = ''
-    python -m ipykernel install --user --name operation-glitch \
-      --display-name "Python (.venv operation-glitch)" >/dev/null 2>&1 || true
+    python -m ipykernel install --user --name vinyl \
+      --display-name "Python (.venv vinyl)" >/dev/null 2>&1 || true
     echo "PLD Vinyl env ready: $(python --version)"
   '';
 }
