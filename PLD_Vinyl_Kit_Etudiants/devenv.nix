@@ -38,6 +38,6 @@
   enterShell = ''
     python -m ipykernel install --user --name operation-glitch \
       --display-name "Python (.venv operation-glitch)" >/dev/null 2>&1 || true
-    echo "Operation Glitch env ready: $(python --version)"
+    echo "PLD Vinyl env ready: $(python --version)"
   '';
 }
